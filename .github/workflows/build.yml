@@ -25,7 +25,8 @@ jobs:
   # package.sh runs the tests before building the release.
   package:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-    runs-on: macos-26
+    # build.sh targets arm64 explicitly, independent of the runner architecture.
+    runs-on: macos-26-intel
     outputs:
       artifact-id: ${{ steps.upload.outputs.artifact-id }}
     timeout-minutes: 15

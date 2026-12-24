@@ -25,9 +25,8 @@ test -x "$app/Contents/MacOS/FrameTrail"
 lipo "$app/Contents/MacOS/FrameTrail" -verify_arch arm64
 codesign --verify --strict "$app"
 
-# Build a compressed read-only image without mounting a writable volume.
-hdiutil makehybrid -hfs -hfs-volume-name FrameTrail -o "$stage/raw.dmg" "$stage/$name"
-hdiutil convert "$stage/raw.dmg" -format UDZO -o "$stage/$name.dmg"
+# makehybrid adds Finder metadata that breaks strict verification after mounting.
+hdiutil create -fs HFS+ -volname FrameTrail -format UDZO -srcfolder "$stage/$name" "$stage/$name.dmg"
 hdiutil verify "$stage/$name.dmg"
 mv "$stage/$name.dmg" "build/$name.dmg"
 echo "Created build/$name.dmg"
