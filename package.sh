@@ -22,7 +22,7 @@ ln -s /Applications "$stage/$name/Applications"
 
 app="$stage/$name/FrameTrail.app"
 test -x "$app/Contents/MacOS/FrameTrail"
-lipo -verify_arch arm64 "$app/Contents/MacOS/FrameTrail"
+lipo "$app/Contents/MacOS/FrameTrail" -verify_arch arm64
 codesign --verify --strict "$app"
 
 # Build a compressed read-only image without mounting a writable volume.
