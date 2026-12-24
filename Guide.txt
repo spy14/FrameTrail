@@ -1,0 +1,145 @@
+FrameTrail 0.1.0  •  Film scans and Google Maps Timeline
+Apple silicon Mac  ·  macOS 14 or newer
+
+INSTALL
+
+Open the DMG, drag FrameTrail onto Applications, then eject the disk image.
+
+GET STARTED
+
+1. Open FrameTrail.app. Choose Open roll folders and select one or several
+   folders with Command-click. Each folder is one roll. Subfolders are
+   skipped. If scan 36 is the oldest and scan 1 the newest, check Reverse
+   order above the film strip to start at 36. FrameTrail remembers the
+   setting per folder. Filenames, confirmed pins and rotations stay intact.
+
+2. On your iPhone, open Google Maps, tap your profile picture, then Settings
+   → Location & Privacy → Export Timeline data → Save to Files. Send
+   location-history.json to your Mac. In FrameTrail click Timeline and
+   select this file. You can also place pins without loading a Timeline.
+
+3. In the top left, choose the roll. For a trip to Japan, choose Asia/Tokyo
+   on the right, then enter the first and last local dates covered by this
+   roll. Dates are inclusive. Start with one day if the whole roll fits.
+   The initial date is the newest day in the export, so check both dates.
+
+4. Pick a recognizable photo near the beginning. Drag the route slider
+   until you find the right part of your day. Click the map for a precise
+   location and press Return. Do the same near the end. Now review the
+   frames in between. The scope button fits the whole route.
+
+   On the map, indigo marks a pin you placed. Orange marks a suggestion
+   or pending edit. Green marks a saved pin. Check the label below the map.
+   The keyboard button accepts latitude, longitude in decimal degrees.
+   Use the route slider first if you visited the same area more than once.
+   To replace a pin, click a new location and confirm it. To discard an
+   unconfirmed pin, reselect the frame. Reset restores the saved JPEG state.
+
+   To enter a capture date and time, check the roll time zone, then click
+   Set date & time and Apply. This stages a time for just this frame, even
+   without a pin or Timeline. Confirm a new map pin separately with Return.
+   Click the time again to edit it or clear the pending override.
+
+5. Click Review & save for each roll. Export copies is the default.
+   Choose a destination and the app makes a new dated folder with all the
+   JPEGs, including unchanged frames. Exporting keeps your working edits.
+   Check GPS and EXIF Date Time Original in Preview → Tools → Show Inspector.
+
+   Update originals with backup saves the changed originals in a dated
+   FrameTrail Originals folder inside the roll before replacing them.
+   It clears the draft after success. To restore, quit the app and copy
+   those backup JPEGs back into the roll, replacing their edited versions.
+   Keep the backup until you have checked your result. Avoid editing the
+   same files in another program or disconnecting the drive while saving.
+
+   Update originals without backup permanently replaces edited JPEGs and
+   clears the draft after success. FrameTrail cannot undo those changes.
+   If saving stops during replacement, check which files were updated.
+
+SHORTCUTS
+
+   Command-O     Open roll folders       Command-T     Load Timeline
+   Left / Right  Browse without pinning  L / R         Rotate left / right
+   Return        Confirm and advance     S             Repeat previous pin
+   Command-Z     Undo last draft edit    Command-S     Review current roll
+
+WHAT GETS SAVED
+
+Confirmed pins, manual capture times and rotations can be saved separately.
+Clicking the map alone does not save a location. Manual times take priority
+over Timeline estimates and are saved even when Timeline dates are off.
+
+By default, Review & save uses the linked Timeline sample for each confirmed
+pin to set EXIF DateTimeOriginal and OffsetTimeOriginal in the roll time
+zone. Review the estimates before saving. Uncheck Set EXIF capture dates
+from Timeline to skip automatic dates. Frames without a manual or linked
+time keep their dates. Finder creation dates are separate. File modification
+dates can change. EXIF orientation rotates the display without recompressing
+JPEG pixels. A viewer that ignores orientation may show the old angle.
+
+REOPENING A ROLL
+
+Open the folder again to reload saved GPS and capture dates from the JPEGs.
+A green check in the film strip means saved GPS, an orange pencil means
+pending changes, and an empty circle means no GPS. The counter includes
+saved and pending pins. Updating originals rewrites only edited frames.
+
+FrameTrail saves drafts, route links, scan order, date settings and the
+selected filename in .frametrail.json inside the roll folder. Keep this
+hidden file with the JPEGs when moving the roll. It may contain private
+locations and times. Export copies leaves it in the source folder.
+Reload your Timeline to see the route. Undo history lasts until you
+switch rolls, reopen the folder or update originals.
+
+If another app changes a scan, reopen the folder with Command-O. FrameTrail
+warns and skips drafts and route links for missing files or files whose
+size or modification date changed. Preserve those dates when copying rolls.
+
+HOW TO READ THE ESTIMATES
+
+By default, the app sorts scans in natural filename order. It reads timed paths,
+visit endpoints and activity endpoints from Google Maps Timeline JSON.
+It uses frame order to suggest points along that sequence. Manually picked
+route points and map clicks near a track guide the estimates between them.
+A pin more than 300 metres off the route stands on its own. Approving an
+untouched estimate saves the location without making it a new timing clue.
+Check every suggestion. You may have taken many photos at one stop and
+none at another. The displayed time belongs to the route sample. FrameTrail
+does not reconstruct capture times or infer a location from image content.
+
+Google's export can contain incorrect stops, gaps and missing days.
+Connecting lines only illustrate the order of samples. Big gaps are split.
+Pick a narrower date range for a crowded map. FrameTrail reads Timeline JSON arrays,
+semanticSegments exports and locations with E7 coordinates. A GPX or ZIP will not load.
+
+PRIVACY AND LIMITS
+
+The app processes files locally. MapKit connects to Apple for map data,
+so an internet connection may be needed for the basemap. Photos and Timeline
+files are never uploaded by the app. No account, AI model or iPhone reference
+photos are used. Protect your Timeline file and backups as sensitive data.
+
+This first version targets standard JPEG scans. EXIF changes do not
+synchronize separate XMP, IPTC or sidecar metadata and are not a method
+of removing private information. Very large or malformed EXIF blocks may
+be rejected. Try copies first. No Apple Photos import is needed.
+
+BUILD FROM SOURCE
+
+The bundled app is locally signed and has not been notarized by Apple.
+Copy the Source folder from the disk image to your Mac before building.
+On an Apple silicon Mac with Xcode or Swift command-line tools installed,
+open the copied folder in Terminal and run these commands.
+
+   bash test.sh
+   bash build.sh
+
+Open build/FrameTrail.app. No external packages or downloads are required
+once the development tools are installed.
+
+LICENSE
+
+Copyright © 2026 FrameTrail contributors.
+FrameTrail is free software under the GNU General Public License, version 3
+only, and comes without warranty. See LICENSE for the full terms and Source/
+for the source code and build instructions.

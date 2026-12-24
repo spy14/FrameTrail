@@ -1,0 +1,8 @@
+/build/
+/trial-*/
+.DS_Store
+
+.frametrail.json
+location-history.json
+Timeline.json
+FrameTrail Originals */

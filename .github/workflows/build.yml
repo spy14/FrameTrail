@@ -1,0 +1,62 @@
+name: Build FrameTrail
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: macos-15
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test, build and verify the macOS package
+        run: ./package.sh
+      - name: Check the mounted installer
+        run: |
+          mountpoint=$(mktemp -d "$RUNNER_TEMP/FrameTrail.XXXXXXXX")
+          hdiutil attach -readonly -nobrowse -mountpoint "$mountpoint" build/FrameTrail-*-macOS-arm64.dmg
+          trap 'hdiutil detach "$mountpoint"' EXIT
+          test "$(readlink "$mountpoint/Applications")" = /Applications
+          test -x "$mountpoint/FrameTrail.app/Contents/MacOS/FrameTrail"
+          codesign --verify --strict "$mountpoint/FrameTrail.app"
+          cmp LICENSE "$mountpoint/LICENSE"
+          cmp build.sh "$mountpoint/Source/build.sh"
+      - name: Upload the downloadable DMG
+        id: upload
+        uses: actions/upload-artifact@v7
+        with:
+          path: build/FrameTrail-*-macOS-arm64.dmg
+          archive: false
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download the verified DMG
+        uses: actions/download-artifact@v8
+        with:
+          artifact-ids: ${{ needs.package.outputs.artifact-id }}
+          merge-multiple: true
+          skip-decompress: true
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" FrameTrail-*-macOS-arm64.dmg \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes \
+            --title "FrameTrail $GITHUB_REF_NAME"
