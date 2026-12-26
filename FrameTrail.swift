@@ -7,6 +7,12 @@ import AppKit
         Window("FrameTrail",id:"rolls") { Workspace(s:s) }
             .defaultSize(width:1260,height:800)
             .commands {
+                CommandGroup(replacing:.appInfo) {
+                    let version = Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String
+                    Button(version.map { "About FrameTrail \($0)" } ?? "About FrameTrail") {
+                        NSApp.orderFrontStandardAboutPanel(nil)
+                    }
+                }
                 CommandGroup(replacing:.newItem) {
                     Button("Open Roll Folders…") { s.pickRolls() }.keyboardShortcut("o").disabled(s.busy != nil || s.showReview)
                     Button("Open Timeline JSON…") { s.pickTimeline() }.keyboardShortcut("t").disabled(s.busy != nil || s.showReview)

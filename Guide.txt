@@ -1,9 +1,11 @@
-FrameTrail 0.1.0  •  Film scans and Google Maps Timeline
+FrameTrail 0.1.1  •  Film scans and Google Maps Timeline
 Apple silicon Mac  ·  macOS 14 or newer
 
 INSTALL
 
 Open the DMG, drag FrameTrail onto Applications, then eject the disk image.
+To check the installed version, open the FrameTrail menu and look next
+to About FrameTrail.
 
 GET STARTED
 
